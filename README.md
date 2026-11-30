@@ -1,6 +1,9 @@
 # Speculative Action Generation for World Action Models
 
-**Lingkun&nbsp;Xiu** · **Xiaobo&nbsp;Wang**<sup>†</sup> · **Bingwen&nbsp;Wei** · **Ruoyu&nbsp;Zhao** · **Jiahong&nbsp;Ning** · **Maoqing&nbsp;Li** · **Renquan&nbsp;Wan** · **Xiao-Ping&nbsp;Zhang** · **Jincheng&nbsp;Yu** · **Xinlei&nbsp;Chen**<sup>†</sup>
+**Lingkun&nbsp;Xiu**<sup>1</sup> · **Xiaobo&nbsp;Wang**<sup>2,3,†</sup> · **Bingwen&nbsp;Wei**<sup>1</sup> · **Ruoyu&nbsp;Zhao**<sup>4</sup> · **Jiahong&nbsp;Ning**<sup>5</sup> · **Maoqing&nbsp;Li**<sup>6</sup> · **Renquan&nbsp;Wan**<sup>6</sup> · **Xiao-Ping&nbsp;Zhang**<sup>1</sup> · **Jincheng&nbsp;Yu**<sup>1</sup> · **Xinlei&nbsp;Chen**<sup>1,†</sup>
+
+<sup>1</sup> Tsinghua University · <sup>2</sup> Shenzhen University of Advanced Technology · <sup>3</sup> Sangfor Technologies Inc.<br>
+<sup>4</sup> City University of Hong Kong · <sup>5</sup> Infinigence AI · <sup>6</sup> AGIBot
 
 † Corresponding authors.
 
