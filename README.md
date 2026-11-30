@@ -1,6 +1,6 @@
 # Speculative Action Generation for World Action Models
 
-### arXiv (coming soon) | [Project Page](https://sag-wam.github.io/)
+### [arXiv](https://arxiv.org/abs/2611.36009) | [Project Page](https://sag-wam.github.io/)
 
 > Lingkun Xiu, Xiaobo Wang<sup>†</sup>, Bingwen Wei, Ruoyu Zhao, Jiahong Ning, Maoqing Li, Renquan Wan, Xiao-Ping Zhang, Jincheng Yu, Xinlei Chen<sup>†</sup>
 >
@@ -302,9 +302,12 @@ If you find SAG useful for your research, please cite:
 
 ```bibtex
 @misc{xiu2026speculative,
-  title  = {Speculative Action Generation for World Action Models},
-  author = {Xiu, Lingkun and Wang, Xiaobo and Wei, Bingwen and Zhao, Ruoyu and Ning, Jiahong and Li, Maoqing and Wan, Renquan and Zhang, Xiao-Ping and Yu, Jincheng and Chen, Xinlei},
-  year   = {2026},
-  note   = {Manuscript}
+  title         = {Speculative Action Generation for World Action Models},
+  author        = {Xiu, Lingkun and Wang, Xiaobo and Wei, Bingwen and Zhao, Ruoyu and Ning, Jiahong and Li, Maoqing and Wan, Renquan and Zhang, Xiao-Ping and Yu, Jincheng and Chen, Xinlei},
+  year          = {2026},
+  eprint        = {2611.36009},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2611.36009}
 }
 ```
