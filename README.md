@@ -62,6 +62,8 @@ We provide SAG implementations for two representative WAMs, **Fast-WAM** and **F
 
 Each implementation is maintained in a separate repository. Follow its README for installation, model preparation, and evaluation.
 
+The `SAG-FastWAM` submodule is automatically updated from its `main` branch every 30 minutes.
+
 SAG requires no additional training and uses the original pretrained model weights. We retain the upstream training code for users who wish to train or fine-tune the base models.
 
 ## 3. Results

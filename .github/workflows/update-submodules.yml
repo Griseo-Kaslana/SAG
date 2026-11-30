@@ -1,0 +1,67 @@
+name: Update implementation submodules
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-implementation-submodules
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'Griseo-Kaslana/SAG' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out SAG
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          submodules: false
+
+      - name: Follow SAG-FastWAM main
+        shell: bash
+        env:
+          SUBMODULE_SSH_KEY: ${{ secrets.FASTWAM_SUBMODULE_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test "$(git config -f .gitmodules submodule.SAG-FastWAM.branch)" = main
+          test "$(git config -f .gitmodules submodule.SAG-FastWAM.url)" = \
+            https://github.com/Griseo-Kaslana/SAG-FastWAM.git
+          if [[ -z "$SUBMODULE_SSH_KEY" ]]; then
+            echo 'Missing FASTWAM_SUBMODULE_SSH_KEY repository secret.' >&2
+            exit 1
+          fi
+
+          # The dedicated deploy key can only read SAG-FastWAM.
+          ssh_dir=$(mktemp -d "$RUNNER_TEMP/sag-submodule.XXXXXX")
+          trap 'rm -rf "$ssh_dir"' EXIT
+          chmod 700 "$ssh_dir"
+          printf '%s\n' "$SUBMODULE_SSH_KEY" > "$ssh_dir/key"
+          chmod 600 "$ssh_dir/key"
+          unset SUBMODULE_SSH_KEY
+          # GitHub's published Ed25519 host key.
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$ssh_dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i '$ssh_dir/key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$ssh_dir/known_hosts'"
+
+          # Read only the branch tip. No implementation code is executed.
+          latest=$(git ls-remote --exit-code \
+            git@github.com:Griseo-Kaslana/SAG-FastWAM.git refs/heads/main | cut -f1)
+          [[ "$latest" =~ ^[0-9a-f]{40}$ ]]
+          git update-index --cacheinfo "160000,$latest,SAG-FastWAM"
+          if git diff --cached --quiet; then
+            echo "SAG-FastWAM is already at main ($latest)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update SAG-FastWAM to ${latest:0:7}"
+          # A regular push preserves any concurrent updates to SAG.
+          git push origin HEAD:main
+          echo "Updated SAG-FastWAM to main ($latest)." >> "$GITHUB_STEP_SUMMARY"

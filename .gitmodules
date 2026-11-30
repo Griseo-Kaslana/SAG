@@ -1,0 +1,4 @@
+[submodule "SAG-FastWAM"]
+	path = SAG-FastWAM
+	url = https://github.com/Griseo-Kaslana/SAG-FastWAM.git
+	branch = main
