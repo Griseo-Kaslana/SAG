@@ -1,10 +1,10 @@
 # Speculative Action Generation for World Action Models
 
-### [arXiv](https://arxiv.org/abs/2611.36009) | [Project Page](https://sag-wam.github.io/)
+**Lingkun&nbsp;Xiu** · **Xiaobo&nbsp;Wang**<sup>†</sup> · **Bingwen&nbsp;Wei** · **Ruoyu&nbsp;Zhao** · **Jiahong&nbsp;Ning** · **Maoqing&nbsp;Li** · **Renquan&nbsp;Wan** · **Xiao-Ping&nbsp;Zhang** · **Jincheng&nbsp;Yu** · **Xinlei&nbsp;Chen**<sup>†</sup>
 
-> Lingkun Xiu, Xiaobo Wang<sup>†</sup>, Bingwen Wei, Ruoyu Zhao, Jiahong Ning, Maoqing Li, Renquan Wan, Xiao-Ping Zhang, Jincheng Yu, Xinlei Chen<sup>†</sup>
->
-> † Corresponding authors.
+† Corresponding authors.
+
+[![Paper arXiv](https://img.shields.io/badge/Paper-arXiv-b31b1b)](https://arxiv.org/abs/2611.36009) [![Project Page](https://img.shields.io/badge/Project-Page-2563eb)](https://sag-wam.github.io/)
 
 ## Table of Contents
 
