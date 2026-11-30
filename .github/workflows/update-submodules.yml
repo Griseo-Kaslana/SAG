@@ -29,6 +29,7 @@ jobs:
         env:
           FASTWAM_SSH_KEY: ${{ secrets.FASTWAM_SUBMODULE_SSH_KEY }}
           FASTERWAM_SSH_KEY: ${{ secrets.FASTERWAM_SUBMODULE_SSH_KEY }}
+          OPENPI_SSH_KEY: ${{ secrets.OPENPI_SUBMODULE_SSH_KEY }}
         run: |
           set -euo pipefail
           ssh_dir=$(mktemp -d "$RUNNER_TEMP/sag-submodule.XXXXXX")
@@ -39,7 +40,7 @@ jobs:
           printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$ssh_dir/known_hosts"
           export GIT_SSH_COMMAND="ssh -i '$ssh_dir/key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$ssh_dir/known_hosts'"
 
-          for module in SAG-FastWAM SAG-FasterWAM; do
+          for module in SAG-FastWAM SAG-FasterWAM SAG-openpi; do
             test "$(git config -f .gitmodules "submodule.$module.branch")" = main
             test "$(git config -f .gitmodules "submodule.$module.url")" = \
               "https://github.com/Griseo-Kaslana/$module.git"
@@ -48,6 +49,7 @@ jobs:
             case "$module" in
               SAG-FastWAM) key="$FASTWAM_SSH_KEY" ;;
               SAG-FasterWAM) key="$FASTERWAM_SSH_KEY" ;;
+              SAG-openpi) key="$OPENPI_SSH_KEY" ;;
             esac
             if [[ -z "$key" ]]; then
               echo "Missing deploy key for $module." >&2
@@ -63,7 +65,7 @@ jobs:
             git update-index --cacheinfo "160000,$latest,$module"
             echo "$module main: $latest" >> "$ssh_dir/summary"
           done
-          unset FASTWAM_SSH_KEY FASTERWAM_SSH_KEY
+          unset FASTWAM_SSH_KEY FASTERWAM_SSH_KEY OPENPI_SSH_KEY
           if git diff --cached --quiet; then
             echo 'All implementation submodules are already up to date.' >> "$GITHUB_STEP_SUMMARY"
             cat "$ssh_dir/summary" >> "$GITHUB_STEP_SUMMARY"

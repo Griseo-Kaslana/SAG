@@ -6,3 +6,7 @@
 	path = SAG-FasterWAM
 	url = https://github.com/Griseo-Kaslana/SAG-FasterWAM.git
 	branch = main
+[submodule "SAG-openpi"]
+	path = SAG-openpi
+	url = https://github.com/Griseo-Kaslana/SAG-openpi.git
+	branch = main
