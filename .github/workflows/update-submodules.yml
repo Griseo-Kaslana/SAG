@@ -24,44 +24,56 @@ jobs:
           ref: main
           submodules: false
 
-      - name: Follow SAG-FastWAM main
+      - name: Follow implementation main branches
         shell: bash
         env:
-          SUBMODULE_SSH_KEY: ${{ secrets.FASTWAM_SUBMODULE_SSH_KEY }}
+          FASTWAM_SSH_KEY: ${{ secrets.FASTWAM_SUBMODULE_SSH_KEY }}
+          FASTERWAM_SSH_KEY: ${{ secrets.FASTERWAM_SUBMODULE_SSH_KEY }}
         run: |
           set -euo pipefail
-          test "$(git config -f .gitmodules submodule.SAG-FastWAM.branch)" = main
-          test "$(git config -f .gitmodules submodule.SAG-FastWAM.url)" = \
-            https://github.com/Griseo-Kaslana/SAG-FastWAM.git
-          if [[ -z "$SUBMODULE_SSH_KEY" ]]; then
-            echo 'Missing FASTWAM_SUBMODULE_SSH_KEY repository secret.' >&2
-            exit 1
-          fi
-
-          # The dedicated deploy key can only read SAG-FastWAM.
           ssh_dir=$(mktemp -d "$RUNNER_TEMP/sag-submodule.XXXXXX")
           trap 'rm -rf "$ssh_dir"' EXIT
           chmod 700 "$ssh_dir"
-          printf '%s\n' "$SUBMODULE_SSH_KEY" > "$ssh_dir/key"
-          chmod 600 "$ssh_dir/key"
-          unset SUBMODULE_SSH_KEY
+          umask 077
           # GitHub's published Ed25519 host key.
           printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$ssh_dir/known_hosts"
           export GIT_SSH_COMMAND="ssh -i '$ssh_dir/key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$ssh_dir/known_hosts'"
 
-          # Read only the branch tip. No implementation code is executed.
-          latest=$(git ls-remote --exit-code \
-            git@github.com:Griseo-Kaslana/SAG-FastWAM.git refs/heads/main | cut -f1)
-          [[ "$latest" =~ ^[0-9a-f]{40}$ ]]
-          git update-index --cacheinfo "160000,$latest,SAG-FastWAM"
+          for module in SAG-FastWAM SAG-FasterWAM; do
+            test "$(git config -f .gitmodules "submodule.$module.branch")" = main
+            test "$(git config -f .gitmodules "submodule.$module.url")" = \
+              "https://github.com/Griseo-Kaslana/$module.git"
+
+            # Each dedicated deploy key can only read its own repository.
+            case "$module" in
+              SAG-FastWAM) key="$FASTWAM_SSH_KEY" ;;
+              SAG-FasterWAM) key="$FASTERWAM_SSH_KEY" ;;
+            esac
+            if [[ -z "$key" ]]; then
+              echo "Missing deploy key for $module." >&2
+              exit 1
+            fi
+            printf '%s\n' "$key" > "$ssh_dir/key"
+            unset key
+
+            # Read only the branch tip. No implementation code is executed.
+            latest=$(git ls-remote --exit-code \
+              "git@github.com:Griseo-Kaslana/$module.git" refs/heads/main | cut -f1)
+            [[ "$latest" =~ ^[0-9a-f]{40}$ ]]
+            git update-index --cacheinfo "160000,$latest,$module"
+            echo "$module main: $latest" >> "$ssh_dir/summary"
+          done
+          unset FASTWAM_SSH_KEY FASTERWAM_SSH_KEY
           if git diff --cached --quiet; then
-            echo "SAG-FastWAM is already at main ($latest)." >> "$GITHUB_STEP_SUMMARY"
+            echo 'All implementation submodules are already up to date.' >> "$GITHUB_STEP_SUMMARY"
+            cat "$ssh_dir/summary" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Update SAG-FastWAM to ${latest:0:7}"
+          git commit -m 'Update implementation submodules'
           # A regular push preserves any concurrent updates to SAG.
           git push origin HEAD:main
-          echo "Updated SAG-FastWAM to main ($latest)." >> "$GITHUB_STEP_SUMMARY"
+          echo 'Updated implementation submodules from their main branches.' >> "$GITHUB_STEP_SUMMARY"
+          cat "$ssh_dir/summary" >> "$GITHUB_STEP_SUMMARY"

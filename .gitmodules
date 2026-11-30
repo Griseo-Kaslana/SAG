@@ -2,3 +2,7 @@
 	path = SAG-FastWAM
 	url = https://github.com/Griseo-Kaslana/SAG-FastWAM.git
 	branch = main
+[submodule "SAG-FasterWAM"]
+	path = SAG-FasterWAM
+	url = https://github.com/Griseo-Kaslana/SAG-FasterWAM.git
+	branch = main
