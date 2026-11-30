@@ -60,9 +60,7 @@ We provide SAG implementations for two representative WAMs, **Fast-WAM** and **F
 - **Faster-WAM**: [SAG-FasterWAM](https://github.com/Griseo-Kaslana/SAG-FasterWAM)
 - **π₀.₅**: [SAG-openpi](https://github.com/Griseo-Kaslana/SAG-openpi)
 
-Each implementation is maintained in a separate repository. Follow its README for installation, model preparation, and evaluation.
-
-The `SAG-FastWAM` submodule is automatically updated from its `main` branch every 30 minutes.
+Each implementation is maintained in a separate repository, and submodules are automatically updated from their respective `main` branches every 30 minutes. Follow the corresponding README for installation, model preparation, and evaluation.
 
 SAG requires no additional training and uses the original pretrained model weights. We retain the upstream training code for users who wish to train or fine-tune the base models.
 
